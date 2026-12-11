@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" fill="none" stroke="#3B2314" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pétala central principal -->
+  <path d="M60 8C51 22 49 39 60 58C71 39 69 22 60 8Z"/>
+  <!-- Nervura interna central -->
+  <path d="M60 18C55.5 29 55 41 60 55C65 41 64.5 29 60 18Z" stroke-width="1.5" opacity="0.72"/>
+  <!-- Pétalas médias esquerda e direita -->
+  <path d="M60 58C44 50 34 34 36 18C47 24 55 37 60 58Z"/>
+  <path d="M60 58C76 50 86 34 84 18C73 24 65 37 60 58Z"/>
+  <!-- Pétalas externas esquerda e direita -->
+  <path d="M60 58C38 59 20 49 14 34C27 33 43 41 60 58Z"/>
+  <path d="M60 58C82 59 100 49 106 34C93 33 77 41 60 58Z"/>
+  <!-- Base sutil de folhas -->
+  <path d="M26 57C37 63 48 64 60 61C72 64 83 63 94 57" stroke-width="2"/>
+</svg>

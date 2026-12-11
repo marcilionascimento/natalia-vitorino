@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natália Vitorino | Terapeuta Corporal — Cuidado e Bem-Estar</title>
+  <meta name="description" content="Natália Vitorino — Terapeuta Corporal. Cuidado e bem-estar para o seu corpo e mente. Agende sua sessão de massagem relaxante, liberação miofascial e terapia corporal.">
+
+  <!-- Google Fonts: Lora (Fonte original do logotipo) + Montserrat (Subtítulo e UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/logo-lotus-original.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra de progresso de leitura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="navbar__brand" aria-label="Natália Vitorino — Terapeuta Corporal">
+        <img src="assets/logo-completa-original.png" alt="Natália Vitorino — Terapeuta Corporal" class="navbar__logo-img" width="402" height="149">
+      </a>
+
+      <nav class="navbar__nav" id="navbarNav" aria-label="Navegação principal">
+        <a href="#inicio" class="navbar__link">Início</a>
+        <a href="#terapias" class="navbar__link">Terapias</a>
+        <a href="#sobre" class="navbar__link">Sobre</a>
+        <a href="#galeria" class="navbar__link">Galeria</a>
+        <a href="#agendamento" class="navbar__link">Agendamento</a>
+        <a href="#duvidas" class="navbar__link">Dúvidas</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#agendamento" class="btn btn--brown btn--sm btn--sheen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Agendar Sessão</span>
+        </a>
+
+        <button class="navbar__burger" id="burgerBtn" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= SEÇÃO 1: HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <!-- Coluna Esquerda: Identidade fiel ao modelo -->
+        <div class="hero__content" data-reveal="fade-right">
+          <div class="hero__brand-lockup">
+            <h1 class="hero__brand-heading">
+              <span class="sr-only">Natália Vitorino — Terapeuta Corporal</span>
+              <img src="assets/logo-completa-original.png" alt="Natália Vitorino — Terapeuta Corporal" class="hero__logo-full" width="402" height="149">
+            </h1>
+          </div>
+
+          <div class="lotus-divider" aria-hidden="true">
+            <img src="assets/logo-lotus-original.png" alt="" class="lotus-divider__icon" width="28" height="19">
+            <span class="lotus-divider__line"></span>
+          </div>
+
+          <p class="hero__headline">Cuidado e bem-estar para o seu corpo e mente!</p>
+
+          <p class="hero__description">
+            Atendimento terapêutico personalizado focado no alívio de dores, redução do estresse e reconexão profunda com o seu equilíbrio físico e emocional.
+          </p>
+
+          <div class="hero__cta-group">
+            <button type="button" class="btn btn--whatsapp btn--lg btn--pulse btn--sheen open-wa-modal-btn" id="heroWhatsappBtn">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.765.461 3.487 1.337 5.004L2 22l5.107-1.339a9.975 9.975 0 0 0 4.924 1.298h.004c5.522 0 10.015-4.493 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.825 14.186c-.246.693-1.43 1.326-1.995 1.41-.513.076-1.179.108-1.903-.121-.44-.14-1.005-.328-1.728-.641-3.04-1.313-5.025-4.38-5.177-4.583-.151-.203-1.236-1.645-1.236-3.138 0-1.493.782-2.228 1.06-2.532.278-.304.606-.38.808-.38.202 0 .404.002.58.011.186.009.436-.071.682.521.253.608.859 2.1.935 2.252.076.152.126.329.025.532-.101.203-.152.329-.304.506-.151.177-.319.396-.455.532-.152.152-.31.317-.133.621.177.304.787 1.299 1.69 2.104 1.161 1.035 2.14 1.356 2.444 1.508.304.152.481.127.658-.076.177-.203.759-.886.961-1.19.203-.304.405-.253.683-.152.278.101 1.769.835 2.073.987.304.152.506.228.582.354.076.127.076.734-.17 1.427z"/>
+              </svg>
+              <span>Chamar no WhatsApp</span>
+            </button>
+
+            <a href="#agendamento" class="btn btn--outline-brown btn--lg btn--sheen">
+              <span>Agendar Online</span>
+              <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <a href="https://instagram.com/natalia_terapeuta_corporal" target="_blank" rel="noopener noreferrer" class="hero__instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@natalia_terapeuta_corporal</span>
+          </a>
+        </div>
+
+        <!-- Coluna Direita: Foto em Arco fiel ao modelo -->
+        <div class="hero__visual" data-reveal="fade-left">
+          <div class="arch-stage">
+            <div class="arch-halo" aria-hidden="true"></div>
+            <div class="arch-frame">
+              <img src="assets/natalia-perfil.jpg" alt="Natália Vitorino — Terapeuta Corporal" class="arch-frame__img">
+            </div>
+
+            <div class="floating-badge floating-badge--top">
+              <span class="floating-badge__dot" aria-hidden="true"></span>
+              <div>
+                <strong>Atendimento Personalizado</strong>
+                <span>Foco no seu bem-estar integral</span>
+              </div>
+            </div>
+
+            <div class="floating-badge floating-badge--bottom">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <div>
+                <strong>Agenda Flexível</strong>
+                <span>Horários com reserva online</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 2: PILARES DE CUIDADO ================= -->
+    <section class="pillars" aria-label="Diferenciais do atendimento">
+      <div class="container">
+        <div class="pillars__grid">
+          <article class="pillar-card" data-reveal="fade-up" data-delay="0">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <h3>Alívio de Tensões</h3>
+            <p>Manobras precisas para soltar nódulos musculares, dores lombares, cervicais e fadiga acumulada.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal="fade-up" data-delay="100">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <h3>Escuta &amp; Acolhimento</h3>
+            <p>Cada sessão começa entendendo a sua rotina, seus pontos de dor e o que o seu corpo precisa hoje.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal="fade-up" data-delay="200">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Pausa Restauradora</h3>
+            <p>Um momento exclusivo para desacelerar a mente, regular a respiração e renovar a sua energia vital.</p>
+          </article>
+
+          <article class="pillar-card" data-reveal="fade-up" data-delay="300">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3>Técnicas Integradas</h3>
+            <p>Combinação harmônica de abordagens corporais adaptadas para resultados reais desde a primeira sessão.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 3: TERAPIAS & VALORES ================= -->
+    <section class="section section--cream" id="terapias">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal="fade-up">
+          <span class="eyebrow">Serviços &amp; Valores</span>
+          <h2 class="section-title">Cuidado sob medida para o seu corpo e mente</h2>
+          <p class="section-lead">
+            Escolha o atendimento ideal para o seu momento — com local de atendimento e deslocamento combinados diretamente com você.
+          </p>
+        </div>
+
+        <div class="services-grid services-grid--four">
+          <article class="service-card" data-reveal="fade-up" data-delay="0">
+            <div class="service-card__top">
+              <span class="service-card__tag">Rápida &amp; Eficaz</span>
+              <span class="service-card__duration">20 min</span>
+            </div>
+            <h3>Quick Massagem</h3>
+            <div class="service-card__price">
+              <span class="price-currency">R$</span>
+              <strong class="price-value">40</strong>
+              <span class="price-note">/ sessão de 20 min</span>
+            </div>
+            <p>Alívio imediato de tensões acumuladas no pescoço, ombros, costas e braços — perfeita para uma pausa revigorante no dia.</p>
+            <ul class="service-card__benefits">
+              <li>Redução rápida do estresse</li>
+              <li>Alívio de tensões cervicais e lombares</li>
+            </ul>
+            <button type="button" class="btn btn--outline-brown btn--full btn--sheen select-therapy-btn" data-therapy="Quick Massagem — 20 min (R$ 40)">
+              <span>Agendar sessão</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-card service-card--featured" data-reveal="fade-up" data-delay="90">
+            <div class="service-card__top">
+              <span class="service-card__tag service-card__tag--accent">Mais Procurada</span>
+              <span class="service-card__duration">30 min</span>
+            </div>
+            <h3>Quick Massagem</h3>
+            <div class="service-card__price">
+              <span class="price-currency">R$</span>
+              <strong class="price-value">50</strong>
+              <span class="price-note">/ sessão de 30 min</span>
+            </div>
+            <p>Sessão estendida com foco aprofundado em nódulos musculares, promovendo soltura completa e sensação duradoura de leveza.</p>
+            <ul class="service-card__benefits">
+              <li>Relaxamento muscular prolongado</li>
+              <li>Ideal para dores e sobrecarga diária</li>
+            </ul>
+            <button type="button" class="btn btn--brown btn--full btn--sheen select-therapy-btn" data-therapy="Quick Massagem — 30 min (R$ 50)">
+              <span>Agendar sessão</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-card" data-reveal="fade-up" data-delay="180">
+            <div class="service-card__top">
+              <span class="service-card__tag">Equilíbrio</span>
+              <span class="service-card__duration">Sob consulta</span>
+            </div>
+            <h3>Reflexologia Podal</h3>
+            <div class="service-card__price service-card__price--consult">
+              <strong class="price-consult">Valor a consultar</strong>
+            </div>
+            <p>Estímulo de pontos reflexos específicos nos pés que auxiliam no equilíbrio do organismo, reduzem a ansiedade e melhoram o sono.</p>
+            <ul class="service-card__benefits">
+              <li>Alívio de tensões e cansaço nos pés</li>
+              <li>Sensação profunda de bem-estar</li>
+            </ul>
+            <button type="button" class="btn btn--outline-brown btn--full btn--sheen select-therapy-btn" data-therapy="Reflexologia Podal">
+              <span>Agendar sessão</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-card" data-reveal="fade-up" data-delay="270">
+            <div class="service-card__top">
+              <span class="service-card__tag">Acolhimento</span>
+              <span class="service-card__duration">Sob consulta</span>
+            </div>
+            <h3>Escalda-Pés</h3>
+            <div class="service-card__price service-card__price--consult">
+              <strong class="price-consult">Valor a consultar</strong>
+            </div>
+            <p>Imersão relaxante que acalma o corpo, ativa a circulação, alivia o peso nas pernas e prepara você para um descanso reparador.</p>
+            <ul class="service-card__benefits">
+              <li>Desaceleração imediata da mente</li>
+              <li>Combinação perfeita com reflexologia</li>
+            </ul>
+            <button type="button" class="btn btn--outline-brown btn--full btn--sheen select-therapy-btn" data-therapy="Escalda-Pés">
+              <span>Agendar sessão</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Faixa de Informações Práticas: Deslocamento, Local e Pagamento -->
+        <div class="service-info-strip" data-reveal="fade-up">
+          <div class="service-info-pill">
+            <span class="service-info-pill__icon" aria-hidden="true">📍</span>
+            <div>
+              <strong>Local de Atendimento</strong>
+              <span>A combinar (taxa de deslocamento a combinar)</span>
+            </div>
+          </div>
+          <div class="service-info-pill">
+            <span class="service-info-pill__icon" aria-hidden="true">💳</span>
+            <div>
+              <strong>Formas de Pagamento</strong>
+              <span>Pix, Débito, Crédito ou Dinheiro</span>
+            </div>
+          </div>
+          <div class="service-info-pill">
+            <span class="service-info-pill__icon" aria-hidden="true">🕐</span>
+            <div>
+              <strong>Horários</strong>
+              <span>Seg a Sex: 09h às 18h · Sáb: 09h às 15h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 4: SOBRE NATÁLIA & ATENDIMENTO ================= -->
+    <section class="section section--light" id="sobre">
+      <div class="container about__grid">
+        <div class="about__media" data-reveal="fade-right">
+          <div class="about__photo-main">
+            <img src="assets/atendimento-1.jpeg" alt="Natália Vitorino realizando atendimento de terapia corporal">
+          </div>
+          <div class="about__photo-secondary">
+            <img src="assets/atendimento-2.jpeg" alt="Sessão de cuidado corporal conduzida por Natália Vitorino">
+          </div>
+          <div class="about__quote-card">
+            <img src="assets/logo-lotus-original.png" alt="" class="about__quote-lotus" width="40" height="28" aria-hidden="true">
+            <p>“O toque consciente devolve ao corpo a leveza que a rotina tira.”</p>
+          </div>
+        </div>
+
+        <div class="about__content" data-reveal="fade-left">
+          <span class="eyebrow">Sobre a Profissional</span>
+          <h2 class="section-title">Cuidado humano, técnico e presente em cada toque</h2>
+          <p class="about__text">
+            Sou <strong>Natália Vitorino</strong>, terapeuta corporal dedicada a ajudar pessoas a aliviarem suas dores físicas, liberarem o estresse acumulado e resgatarem o prazer de habitar o próprio corpo com leveza.
+          </p>
+          <p class="about__text">
+            Acredito que cada pessoa carrega uma história nos ombros, nas costas e na respiração. Por isso, nenhum atendimento é igual ao outro: escuto suas necessidades com atenção e aplico técnicas corporais personalizadas em um ambiente tranquilo e acolhedor.
+          </p>
+
+          <div class="about__highlights">
+            <div class="about__highlight-item">
+              <span class="about__check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Atendimento Individualizado</strong>
+                <span>Avaliação cuidadosa antes de cada sessão</span>
+              </div>
+            </div>
+            <div class="about__highlight-item">
+              <span class="about__check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Foco em Alívio Real</strong>
+                <span>Equilíbrio entre técnica terapêutica e relaxamento</span>
+              </div>
+            </div>
+            <div class="about__highlight-item">
+              <span class="about__check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Acompanhamento Próximo</strong>
+                <span>Orientações simples para manter os benefícios no dia a dia</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__actions">
+            <a href="#agendamento" class="btn btn--brown btn--lg btn--sheen">Reservar Meu Horário</a>
+            <a href="https://instagram.com/natalia_terapeuta_corporal" target="_blank" rel="noopener noreferrer" class="about__ig-link">
+              Acompanhar no Instagram →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 4.5: GALERIA ================= -->
+    <section class="section section--cream" id="galeria">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal="fade-up">
+          <span class="eyebrow">Galeria</span>
+          <h2 class="section-title">Nosso espaço e momentos de cuidado</h2>
+          <p class="section-lead">Conheça um pouco mais dos atendimentos, técnicas aplicadas e do ambiente preparado para o seu bem-estar.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-card--tall" data-reveal="fade-up" data-delay="0" tabindex="0" role="button" aria-label="Ampliar foto: Natália Vitorino no espaço de atendimento">
+            <img src="assets/galeria-1.jpeg" alt="Natália Vitorino em seu espaço acolhedor de terapia corporal" loading="lazy">
+            <figcaption>
+              <strong>Ambiente Acolhedor</strong>
+              <span>Preparado para o seu relaxamento</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-reveal="fade-up" data-delay="80" tabindex="0" role="button" aria-label="Ampliar foto: Sessão de terapia corporal">
+            <img src="assets/atendimento-1.jpeg" alt="Natália Vitorino realizando terapia corporal" loading="lazy">
+            <figcaption>
+              <strong>Toque Terapêutico</strong>
+              <span>Atenção integral em cada sessão</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-reveal="fade-up" data-delay="160" tabindex="0" role="button" aria-label="Ampliar foto: Alívio de tensões nas costas">
+            <img src="assets/galeria-2.jpeg" alt="Manobra terapêutica para alívio de tensões nas costas e ombros" loading="lazy">
+            <figcaption>
+              <strong>Alívio de Tensões</strong>
+              <span>Foco em costas, ombros e cervical</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-reveal="fade-up" data-delay="80" tabindex="0" role="button" aria-label="Ampliar foto: Reflexologia podal">
+            <img src="assets/galeria-3.jpeg" alt="Sessão de reflexologia podal para relaxamento profundo" loading="lazy">
+            <figcaption>
+              <strong>Reflexologia Podal</strong>
+              <span>Estímulo de pontos de equilíbrio</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-reveal="fade-up" data-delay="160" tabindex="0" role="button" aria-label="Ampliar foto: Maca preparada para atendimento">
+            <img src="assets/galeria-4.jpeg" alt="Maca higienizada e preparada com toalhas para atendimento" loading="lazy">
+            <figcaption>
+              <strong>Cuidado nos Detalhes</strong>
+              <span>Maca pronta para receber você</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-reveal="fade-up" data-delay="240" tabindex="0" role="button" aria-label="Ampliar foto: Atendimento personalizado">
+            <img src="assets/atendimento-2.jpeg" alt="Atendimento corporal personalizado com Natália Vitorino" loading="lazy">
+            <figcaption>
+              <strong>Atendimento Personalizado</strong>
+              <span>Técnicas adaptadas à sua necessidade</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 5: COMO FUNCIONA ================= -->
+    <section class="section section--warm">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal="fade-up">
+          <span class="eyebrow">Sua Experiência</span>
+          <h2 class="section-title">Como funciona o seu agendamento</h2>
+          <p class="section-lead">Simples, rápido e pensado para você já começar a relaxar desde a reserva.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card" data-reveal="fade-up" data-delay="0">
+            <span class="step-card__num">01</span>
+            <h3>Escolha a terapia e o horário</h3>
+            <p>Selecione o tratamento desejado, a melhor data e o horário disponível no formulário abaixo.</p>
+          </article>
+
+          <article class="step-card" data-reveal="fade-up" data-delay="120">
+            <span class="step-card__num">02</span>
+            <h3>Confirmação na Agenda</h3>
+            <p>Seu pedido é organizado para integração com o Google Agenda e confirmado rapidamente via WhatsApp.</p>
+          </article>
+
+          <article class="step-card" data-reveal="fade-up" data-delay="240">
+            <span class="step-card__num">03</span>
+            <h3>Seu momento de cuidado</h3>
+            <p>Chegue sem pressa e desfrute de uma sessão preparada sob medida para o seu corpo e sua mente.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 6: AGENDAMENTO ONLINE (GOOGLE AGENDA READY) ================= -->
+    <section class="section section--booking" id="agendamento">
+      <div class="container">
+        <div class="booking-shell" data-reveal="scale-in">
+          <div class="booking-info">
+            <span class="eyebrow eyebrow--light">Agendamento Online</span>
+            <h2 class="booking-info__title">Reserve o seu momento de bem-estar</h2>
+            <p class="booking-info__lead">
+              Preencha os dados ao lado para solicitar seu horário. Ao finalizar, você já pode salvar o lembrete direto no seu <strong>Google Agenda</strong> e confirmar pelo WhatsApp.
+            </p>
+
+            <div class="booking-info__cards">
+              <div class="booking-mini-card">
+                <span class="booking-mini-card__icon" aria-hidden="true">🕐</span>
+                <div>
+                  <strong>Horários de Atendimento</strong>
+                  <span>Segunda a Sexta: 09h às 18h · Sábados: 09h às 15h</span>
+                </div>
+              </div>
+
+              <div class="booking-mini-card">
+                <span class="booking-mini-card__icon" aria-hidden="true">📍</span>
+                <div>
+                  <strong>Local &amp; Deslocamento</strong>
+                  <span>Local de atendimento a combinar · Taxa de deslocamento a combinar</span>
+                </div>
+              </div>
+
+              <div class="booking-mini-card">
+                <span class="booking-mini-card__icon" aria-hidden="true">💳</span>
+                <div>
+                  <strong>Formas de Pagamento</strong>
+                  <span>Pix, Débito, Crédito ou Dinheiro</span>
+                </div>
+              </div>
+
+              <div class="booking-mini-card">
+                <span class="booking-mini-card__icon" aria-hidden="true">📞</span>
+                <div>
+                  <strong>Contato Direto</strong>
+                  <span>(11) 97706-6162 · nataliaterapeutacorporal@gmail.com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Container reservado para embed oficial do Google Calendar Appointment Scheduling quando configurado -->
+            <div class="gcal-embed-slot" id="googleCalendarEmbedSlot" hidden></div>
+          </div>
+
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="booking-form__header">
+              <h3>Solicitar Agendamento</h3>
+              <span class="gcal-pill">
+                <span class="gcal-pill__dot" aria-hidden="true"></span>
+                Google Agenda
+              </span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingName">Seu nome completo *</label>
+                <input type="text" id="bookingName" name="name" placeholder="Ex: Maria Silva" required autocomplete="name">
+              </div>
+
+              <div class="form-group">
+                <label for="bookingPhone">WhatsApp / Telefone *</label>
+                <input type="tel" id="bookingPhone" name="phone" placeholder="(00) 90000-0000" required autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingEmail">E-mail (para convite da agenda)</label>
+                <input type="email" id="bookingEmail" name="email" placeholder="seuemail@exemplo.com" autocomplete="email">
+              </div>
+
+              <div class="form-group">
+                <label for="bookingTherapy">Serviço desejado *</label>
+                <select id="bookingTherapy" name="therapy" required>
+                  <option value="">Selecione um serviço...</option>
+                  <option value="Quick Massagem — 20 min (R$ 40)">Quick Massagem — 20 min (R$ 40)</option>
+                  <option value="Quick Massagem — 30 min (R$ 50)">Quick Massagem — 30 min (R$ 50)</option>
+                  <option value="Reflexologia Podal">Reflexologia Podal</option>
+                  <option value="Escalda-Pés">Escalda-Pés</option>
+                  <option value="Combo / Atendimento Personalizado">Combo / Atendimento Personalizado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingDate">Data de preferência *</label>
+              <input type="date" id="bookingDate" name="date" required>
+            </div>
+
+            <div class="form-group">
+              <label>Horário de preferência *</label>
+              <div class="time-slots" id="timeSlots" role="radiogroup" aria-label="Horários disponíveis">
+                <button type="button" class="time-slot" data-time="09:00">09:00</button>
+                <button type="button" class="time-slot" data-time="10:30">10:30</button>
+                <button type="button" class="time-slot" data-time="12:00">12:00</button>
+                <button type="button" class="time-slot" data-time="14:00">14:00</button>
+                <button type="button" class="time-slot" data-time="15:30">15:30</button>
+                <button type="button" class="time-slot" data-time="17:00">17:00</button>
+              </div>
+              <input type="hidden" id="bookingTime" name="time" required>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingNotes">Alguma dor específica ou observação? (opcional)</label>
+              <textarea id="bookingNotes" name="notes" rows="2" placeholder="Ex: tensão nos ombros, preferência por pressão suave..."></textarea>
+            </div>
+
+            <p class="form-error" id="bookingError" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn--whatsapp btn--lg btn--full btn--sheen">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 16l2 2 4-4"></path>
+              </svg>
+              <span>Confirmar Horário e Agendar</span>
+            </button>
+
+            <p class="booking-form__footnote">
+              Sem taxa de reserva. Após o envio, você poderá adicionar o evento ao Google Agenda com 1 clique.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 7: DEPOIMENTOS ================= -->
+    <section class="section section--cream" id="depoimentos">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal="fade-up">
+          <span class="eyebrow">Depoimentos</span>
+          <h2 class="section-title">Quem já viveu esse cuidado recomenda</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card" data-reveal="fade-up" data-delay="0">
+            <div class="testimonial-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="testimonial-card__text">
+              “Cheguei travada de tensão nos ombros e saí me sentindo outra pessoa. A Natália tem mãos abençoadas, uma calma incrível e um cuidado único em cada detalhe.”
+            </p>
+            <div class="testimonial-card__author">
+              <span class="testimonial-card__avatar" aria-hidden="true">A</span>
+              <div>
+                <strong>Ana Paula M.</strong>
+                <span>Quick Massagem (30 min)</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal="fade-up" data-delay="120">
+            <div class="testimonial-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="testimonial-card__text">
+              “A reflexologia podal e o escalda-pés viraram o meu momento sagrado do mês. Meu sono melhorou demais e a ansiedade da semana simplesmente derrete durante a sessão.”
+            </p>
+            <div class="testimonial-card__author">
+              <span class="testimonial-card__avatar" aria-hidden="true">C</span>
+              <div>
+                <strong>Camila R.</strong>
+                <span>Reflexologia Podal &amp; Escalda-Pés</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card" data-reveal="fade-up" data-delay="240">
+            <div class="testimonial-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="testimonial-card__text">
+              “Profissional extremamente atenciosa e técnica. Ela realmente escuta onde está a dor antes de começar e adapta toda a sessão. Recomendo de olhos fechados!”
+            </p>
+            <div class="testimonial-card__author">
+              <span class="testimonial-card__avatar" aria-hidden="true">R</span>
+              <div>
+                <strong>Rafael S.</strong>
+                <span>Quick Massagem (20 min)</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 8: DÚVIDAS FREQUENTES ================= -->
+    <section class="section section--light" id="duvidas">
+      <div class="container container--narrow">
+        <div class="section-header section-header--center" data-reveal="fade-up">
+          <span class="eyebrow">Dúvidas Frequentes</span>
+          <h2 class="section-title">Tudo o que você precisa saber antes da sua sessão</h2>
+        </div>
+
+        <div class="faq-list" data-reveal="fade-up">
+          <div class="faq-item active">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Onde acontecem os atendimentos e como funciona o deslocamento?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>O local de atendimento é combinado diretamente com você no momento da reserva, assim como a taxa de deslocamento caso o atendimento seja no seu endereço. Basta informar sua região pelo WhatsApp ou no formulário de agendamento.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Quais são as formas de pagamento aceitas?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Aceitamos Pix, cartão de débito, cartão de crédito e dinheiro, com total praticidade no dia da sua sessão.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Quais são os horários de atendimento?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Atendemos de segunda a sexta-feira das 09h às 18h, e aos sábados das 09h às 15h, sempre com horário previamente agendado.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Posso reagendar caso aconteça algum imprevisto?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Sim! Pedimos apenas que nos avise pelo WhatsApp com antecedência mínima de 12 horas para reorganizarmos o seu horário com tranquilidade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 9: CTA FINAL ================= -->
+    <section class="section section--cta-final">
+      <div class="container container--narrow cta-final__inner" data-reveal="scale-in">
+        <img src="assets/logo-lotus-light.png" alt="" class="cta-final__lotus" width="72" height="50" aria-hidden="true">
+        <h2>Seu corpo merece essa pausa de cuidado</h2>
+        <p>Permita-se desacelerar, aliviar suas tensões e sair renovada. Agende sua sessão hoje mesmo.</p>
+        <div class="cta-final__actions">
+          <a href="#agendamento" class="btn btn--cream btn--lg btn--sheen">Agendar Online Agora</a>
+          <button type="button" class="btn btn--whatsapp btn--lg btn--sheen open-wa-modal-btn" id="footerWhatsappBtn">
+            Chamar no WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo-row">
+          <img src="assets/logo-completa-light.png" alt="Natália Vitorino — Terapeuta Corporal" class="footer__logo-full" width="402" height="149">
+        </div>
+        <p>Quick Massagem, Reflexologia Podal e Escalda-Pés. Atendimento de segunda a sexta (09h às 18h) e sábados (09h às 15h).</p>
+      </div>
+
+      <div class="footer__contact">
+        <strong>Contato &amp; Pagamento</strong>
+        <a href="tel:+5511977066162">📞 (11) 97706-6162</a>
+        <a href="mailto:nataliaterapeutacorporal@gmail.com">✉ nataliaterapeutacorporal@gmail.com</a>
+        <a href="https://instagram.com/natalia_terapeuta_corporal" target="_blank" rel="noopener noreferrer">📷 @natalia_terapeuta_corporal</a>
+        <span>💳 Pix, Débito, Crédito ou Dinheiro</span>
+        <span>📍 Local e deslocamento: a combinar</span>
+      </div>
+
+      <div class="footer__meta">
+        <div class="footer__links">
+          <a href="#inicio">Início</a>
+          <a href="#terapias">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#agendamento">Agendamento</a>
+        </div>
+        <p>© <span id="currentYear">2026</span> Natália Vitorino — Terapeuta Corporal.</p>
+        <p class="footer__sub">Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+  <button type="button" class="floating-wa open-wa-modal-btn" id="floatingWaBtn" aria-label="Abrir formulário do WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.765.461 3.487 1.337 5.004L2 22l5.107-1.339a9.975 9.975 0 0 0 4.924 1.298h.004c5.522 0 10.015-4.493 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.825 14.186c-.246.693-1.43 1.326-1.995 1.41-.513.076-1.179.108-1.903-.121-.44-.14-1.005-.328-1.728-.641-3.04-1.313-5.025-4.38-5.177-4.583-.151-.203-1.236-1.645-1.236-3.138 0-1.493.782-2.228 1.06-2.532.278-.304.606-.38.808-.38.202 0 .404.002.58.011.186.009.436-.071.682.521.253.608.859 2.1.935 2.252.076.152.126.329.025.532-.101.203-.152.329-.304.506-.151.177-.319.396-.455.532-.152.152-.31.317-.133.621.177.304.787 1.299 1.69 2.104 1.161 1.035 2.14 1.356 2.444 1.508.304.152.481.127.658-.076.177-.203.759-.886.961-1.19.203-.304.405-.253.683-.152.278.101 1.769.835 2.073.987.304.152.506.228.582.354.076.127.076.734-.17 1.427z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </button>
+
+  <!-- ================= MODAL FORMULÁRIO WHATSAPP ================= -->
+  <div class="modal-backdrop" id="whatsappModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="whatsappModalTitle">
+    <div class="modal modal--wa">
+      <button type="button" class="modal__close" id="closeWaModalBtn" aria-label="Fechar">×</button>
+      <div class="modal__header">
+        <img src="assets/logo-completa-original.png" alt="Natália Vitorino — Terapeuta Corporal" class="modal__logo-full" width="402" height="149">
+        <h3 id="whatsappModalTitle">Falar pelo WhatsApp</h3>
+        <p>Preencha seus dados abaixo para iniciar o atendimento com a Natália já com todas as informações.</p>
+      </div>
+
+      <form class="modal__form" id="whatsappForm" novalidate>
+        <div class="form-group">
+          <label for="waName">Nome completo *</label>
+          <input type="text" id="waName" name="waName" placeholder="Digite seu nome" required autocomplete="name">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="waPhone">Telefone / WhatsApp *</label>
+            <input type="tel" id="waPhone" name="waPhone" placeholder="(00) 90000-0000" required autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label for="waEmail">E-mail *</label>
+            <input type="email" id="waEmail" name="waEmail" placeholder="seuemail@exemplo.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="waService">Serviço de interesse *</label>
+          <select id="waService" name="waService" required>
+            <option value="">Selecione um serviço...</option>
+            <option value="Quick Massagem — 20 min (R$ 40)">Quick Massagem — 20 min (R$ 40)</option>
+            <option value="Quick Massagem — 30 min (R$ 50)">Quick Massagem — 30 min (R$ 50)</option>
+            <option value="Reflexologia Podal">Reflexologia Podal</option>
+            <option value="Escalda-Pés">Escalda-Pés</option>
+            <option value="Combo / Atendimento Personalizado">Combo / Atendimento Personalizado</option>
+            <option value="Outro / Dúvida geral">Outro / Dúvida geral</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="waDescription">Breve descrição *</label>
+          <textarea id="waDescription" name="waDescription" rows="3" placeholder="Conte brevemente o que você procura, alguma dor específica ou dúvida..." required></textarea>
+        </div>
+
+        <p class="form-error" id="waFormError" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--whatsapp btn--lg btn--full btn--sheen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.765.461 3.487 1.337 5.004L2 22l5.107-1.339a9.975 9.975 0 0 0 4.924 1.298h.004c5.522 0 10.015-4.493 10.015-10.015C22.05 6.492 17.554 2 12.031 2zm5.825 14.186c-.246.693-1.43 1.326-1.995 1.41-.513.076-1.179.108-1.903-.121-.44-.14-1.005-.328-1.728-.641-3.04-1.313-5.025-4.38-5.177-4.583-.151-.203-1.236-1.645-1.236-3.138 0-1.493.782-2.228 1.06-2.532.278-.304.606-.38.808-.38.202 0 .404.002.58.011.186.009.436-.071.682.521.253.608.859 2.1.935 2.252.076.152.126.329.025.532-.101.203-.152.329-.304.506-.151.177-.319.396-.455.532-.152.152-.31.317-.133.621.177.304.787 1.299 1.69 2.104 1.161 1.035 2.14 1.356 2.444 1.508.304.152.481.127.658-.076.177-.203.759-.886.961-1.19.203-.304.405-.253.683-.152.278.101 1.769.835 2.073.987.304.152.506.228.582.354.076.127.076.734-.17 1.427z"/>
+          </svg>
+          <span>Enviar e abrir WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE CONFIRMAÇÃO DE AGENDAMENTO ================= -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal">
+      <button type="button" class="modal__close" id="closeModalBtn" aria-label="Fechar">×</button>
+      <div class="modal__header">
+        <div class="modal__check-badge" aria-hidden="true">✓</div>
+        <h3 id="bookingModalTitle">Pré-agendamento pronto!</h3>
+        <p>Confira os dados da sua sessão abaixo e finalize salvando no Google Agenda ou confirmando no WhatsApp.</p>
+      </div>
+
+      <div class="modal__summary" id="modalSummary"></div>
+
+      <div class="modal__actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--brown btn--full btn--sheen" id="addToGcalBtn">
+          <span>Adicionar ao Google Agenda</span>
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full btn--sheen" id="confirmWaBtn">
+          <span>Confirmar pelo WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX GALERIA ================= -->
+  <div class="lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visualização ampliada da foto">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Fechar imagem">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox__figure">
+      <img src="" alt="" id="lightboxImg">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Próxima foto">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

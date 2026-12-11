@@ -1,0 +1,7 @@
+# Duplicatas originais já organizadas em assets/
+WhatsApp Image*.jpeg
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
