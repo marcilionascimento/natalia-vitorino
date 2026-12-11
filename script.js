@@ -13,9 +13,9 @@ const SITE_CONFIG = {
   email: 'nataliaterapeutacorporal@gmail.com',
   instagramHandle: '@natalia_terapeuta_corporal',
   googleCalendar: {
-    // Opcional 1: Cole aqui o link da "Página de agendamento" do Google Agenda para exibir o calendário embutido
-    appointmentEmbedUrl: '',
-    // Opcional 2: Cole aqui um endpoint (Google Apps Script, Make, n8n ou API) para criar o evento automaticamente na agenda da Natália
+    // Link oficial de agendamento da Natália Vitorino
+    appointmentShareUrl: 'https://calendar.app.google/g6pYYkHx74iWLST36',
+    appointmentEmbedUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sw-CJQOOsXBMTML5vNuZmPOUPglIoyUotynrzxL5NKs_8UCPgjXe1IR-UcD2gKRKd6tI7m-Sr?gv=true',
     webhookUrl: '',
     location: 'Local de atendimento a combinar — Natália Vitorino',
     defaultDurationMinutes: 30,
@@ -194,22 +194,24 @@ function initScrollReveal() {
   elements.forEach((el) => observer.observe(el));
 }
 
-/* ================= ATALHO DOS CARDS DE TERAPIA -> FORMULÁRIO ================= */
+/* ================= ATALHO DOS CARDS DE TERAPIA -> AGENDA ================= */
 function initTherapyShortcuts() {
-  const therapySelect = document.getElementById('bookingTherapy');
   const bookingSection = document.getElementById('agendamento');
+  const serviceHint = document.getElementById('selectedServiceHint');
+  const iframeWrap = document.querySelector('.gcal-iframe-wrap');
 
   document.querySelectorAll('.select-therapy-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const therapy = btn.dataset.therapy;
-      if (therapySelect && therapy) {
-        therapySelect.value = therapy;
+      if (serviceHint && therapy) {
+        serviceHint.innerHTML = `Serviço escolhido: <strong>${escapeHtml(therapy)}</strong> — selecione o dia e horário abaixo.`;
       }
       if (bookingSection) {
         bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      if (therapySelect) {
-        setTimeout(() => therapySelect.focus(), 550);
+      if (iframeWrap) {
+        iframeWrap.classList.add('highlight');
+        setTimeout(() => iframeWrap.classList.remove('highlight'), 1800);
       }
     });
   });
