@@ -19,6 +19,13 @@ const SITE_CONFIG = {
     location: 'Local de atendimento a combinar — Natália Vitorino',
     defaultDurationMinutes: 60,
   },
+  // Datas bloqueadas (recesso de Natal e Ano Novo)
+  blockedDates: {
+    '2026-12-24': 'Recesso de Natal (24/12) — não há expediente nesta data. Por favor, escolha outro dia.',
+    '2026-12-25': 'Feriado de Natal (25/12) — não há expediente nesta data. Por favor, escolha outro dia.',
+    '2026-12-31': 'Recesso de Ano Novo (31/12) — não há expediente nesta data. Por favor, escolha outro dia.',
+    '2027-01-01': 'Feriado de Ano Novo (01/01) — não há expediente nesta data. Por favor, escolha outro dia.',
+  },
   // Grade real de horários disponíveis (com 1h de intervalo entre sessões)
   // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
   scheduleByWeekday: {
@@ -289,6 +296,11 @@ function initBookingForm() {
 
     dateInput.addEventListener('change', () => {
       if (!dateInput.value) return;
+      const blockedMsg = SITE_CONFIG.blockedDates[dateInput.value];
+      if (blockedMsg) {
+        renderSlotsForSlotsList([], blockedMsg);
+        return;
+      }
       const [y, m, d] = dateInput.value.split('-').map(Number);
       const weekday = new Date(y, m - 1, d).getDay();
       const slots = SITE_CONFIG.scheduleByWeekday[weekday] || [];
@@ -334,6 +346,14 @@ function initBookingForm() {
     const date = dateInput?.value || '';
     const time = timeInput?.value || '';
     const notes = document.getElementById('bookingNotes')?.value.trim() || '';
+
+    if (SITE_CONFIG.blockedDates[date]) {
+      if (errorBox) {
+        errorBox.textContent = SITE_CONFIG.blockedDates[date];
+        errorBox.hidden = false;
+      }
+      return;
+    }
 
     if (!name || !phone || !therapy || !date || !time) {
       if (errorBox) {
