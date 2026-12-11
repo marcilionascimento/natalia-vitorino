@@ -1557,6 +1557,22 @@ textarea {
   min-height: 74px;
 }
 
+.slot-hint {
+  font-weight: 400;
+  color: var(--brown-500);
+}
+
+.slot-closed-msg {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-warm);
+  border: 1px solid var(--brown-200);
+  color: var(--brown-700);
+  font-size: 0.83rem;
+  font-weight: 500;
+}
+
 .time-slots {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

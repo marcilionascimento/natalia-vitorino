@@ -463,7 +463,7 @@
             <span class="eyebrow eyebrow--light">Agendamento Online</span>
             <h2 class="booking-info__title">Reserve o seu momento de bem-estar</h2>
             <p class="booking-info__lead">
-              Escolha o melhor dia e horário diretamente na nossa <strong>Agenda</strong> ao lado. Os horários disponíveis são atualizados em tempo real e sua reserva é confirmada na hora.
+              Preencha os dados ao lado para solicitar seu horário. Ao finalizar, você já pode salvar o lembrete direto na sua <strong>Agenda</strong> e confirmar pelo WhatsApp.
             </p>
 
             <div class="booking-info__cards">
@@ -499,44 +499,88 @@
                 </div>
               </div>
             </div>
-
-            <div class="booking-info__actions">
-              <a href="https://calendar.app.google/g6pYYkHx74iWLST36" target="_blank" rel="noopener noreferrer" class="btn btn--cream btn--full btn--sheen">
-                <span>Abrir Agenda em Tela Cheia</span>
-                <span class="btn__arrow" aria-hidden="true">↗</span>
-              </a>
-              <button type="button" class="btn btn--whatsapp btn--full btn--sheen open-wa-modal-btn">
-                <span>Tirar Dúvida pelo WhatsApp</span>
-              </button>
-            </div>
           </div>
 
-          <div class="booking-calendar-panel" id="bookingCalendarPanel">
+          <form class="booking-form" id="bookingForm" novalidate>
             <div class="booking-form__header">
-              <div>
-                <h3>Escolha o Dia e Horário</h3>
-                <p class="booking-calendar-panel__sub" id="selectedServiceHint">Selecione o horário livre abaixo para confirmar sua sessão.</p>
-              </div>
+              <h3>Solicitar Agendamento</h3>
               <span class="gcal-pill">
                 <span class="gcal-pill__dot" aria-hidden="true"></span>
                 Agenda
               </span>
             </div>
 
-            <div class="gcal-iframe-wrap">
-              <iframe
-                src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sw-CJQOOsXBMTML5vNuZmPOUPglIoyUotynrzxL5NKs_8UCPgjXe1IR-UcD2gKRKd6tI7m-Sr?gv=true"
-                title="Agenda de horários — Natália Vitorino"
-                loading="lazy"
-                frameborder="0"
-              ></iframe>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingName">Seu nome completo *</label>
+                <input type="text" id="bookingName" name="name" placeholder="Ex: Maria Silva" required autocomplete="name">
+              </div>
+
+              <div class="form-group">
+                <label for="bookingPhone">WhatsApp / Telefone *</label>
+                <input type="tel" id="bookingPhone" name="phone" placeholder="(00) 90000-0000" required autocomplete="tel">
+              </div>
             </div>
 
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingEmail">E-mail (para convite da agenda)</label>
+                <input type="email" id="bookingEmail" name="email" placeholder="seuemail@exemplo.com" autocomplete="email">
+              </div>
+
+              <div class="form-group">
+                <label for="bookingTherapy">Serviço desejado *</label>
+                <select id="bookingTherapy" name="therapy" required>
+                  <option value="">Selecione um serviço...</option>
+                  <option value="Quick Massagem — 20 min (R$ 40)">Quick Massagem — 20 min (R$ 40)</option>
+                  <option value="Quick Massagem — 30 min (R$ 50)">Quick Massagem — 30 min (R$ 50)</option>
+                  <option value="Reflexologia Podal">Reflexologia Podal</option>
+                  <option value="Escalda-Pés">Escalda-Pés</option>
+                  <option value="Combo / Atendimento Personalizado">Combo / Atendimento Personalizado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingDate">Data de preferência *</label>
+              <input type="date" id="bookingDate" name="date" required>
+            </div>
+
+            <div class="form-group">
+              <label>Horário de preferência * <small class="slot-hint">(intervalo de 1h entre sessões)</small></label>
+              <div class="time-slots" id="timeSlots" role="radiogroup" aria-label="Horários disponíveis">
+                <button type="button" class="time-slot" data-time="09:00">09:00</button>
+                <button type="button" class="time-slot" data-time="11:00">11:00</button>
+                <button type="button" class="time-slot" data-time="13:00">13:00</button>
+                <button type="button" class="time-slot" data-time="15:00">15:00</button>
+                <button type="button" class="time-slot" data-time="17:00">17:00</button>
+              </div>
+              <p class="slot-closed-msg" id="slotClosedMsg" hidden></p>
+              <input type="hidden" id="bookingTime" name="time" required>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingNotes">Alguma dor específica ou observação? (opcional)</label>
+              <textarea id="bookingNotes" name="notes" rows="2" placeholder="Ex: tensão nos ombros, preferência por pressão suave..."></textarea>
+            </div>
+
+            <p class="form-error" id="bookingError" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn--whatsapp btn--lg btn--full btn--sheen">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 16l2 2 4-4"></path>
+              </svg>
+              <span>Confirmar Horário e Agendar</span>
+            </button>
+
             <p class="booking-form__footnote">
-              Não conseguiu visualizar o calendário acima?
-              <a href="https://calendar.app.google/g6pYYkHx74iWLST36" target="_blank" rel="noopener noreferrer">Clique aqui para abrir a Agenda diretamente</a>.
+              Sem taxa de reserva. Ao enviar, você pode confirmar na Agenda da Natália ou pelo WhatsApp com 1 clique.
             </p>
-          </div>
+          </form>
         </div>
       </div>
     </section>
@@ -718,7 +762,10 @@
 
       <div class="modal__actions">
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--brown btn--full btn--sheen" id="addToGcalBtn">
-          <span>Adicionar à Agenda</span>
+          <span>Salvar na Agenda</span>
+        </a>
+        <a href="https://calendar.app.google/g6pYYkHx74iWLST36" target="_blank" rel="noopener noreferrer" class="btn btn--outline-brown btn--full btn--sheen" id="openScheduleBtn">
+          <span>Confirmar Horário na Agenda</span>
         </a>
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full btn--sheen" id="confirmWaBtn">
           <span>Confirmar pelo WhatsApp</span>

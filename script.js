@@ -13,12 +13,22 @@ const SITE_CONFIG = {
   email: 'nataliaterapeutacorporal@gmail.com',
   instagramHandle: '@natalia_terapeuta_corporal',
   googleCalendar: {
-    // Link oficial de agendamento da Natália Vitorino
+    // Link oficial de agendamento da Natália Vitorino (abre externamente sem alterar o layout do site)
     appointmentShareUrl: 'https://calendar.app.google/g6pYYkHx74iWLST36',
-    appointmentEmbedUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sw-CJQOOsXBMTML5vNuZmPOUPglIoyUotynrzxL5NKs_8UCPgjXe1IR-UcD2gKRKd6tI7m-Sr?gv=true',
     webhookUrl: '',
     location: 'Local de atendimento a combinar — Natália Vitorino',
-    defaultDurationMinutes: 30,
+    defaultDurationMinutes: 60,
+  },
+  // Grade real de horários disponíveis (com 1h de intervalo entre sessões)
+  // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+  scheduleByWeekday: {
+    0: [],
+    1: ['09:00', '11:00', '13:00', '15:00', '17:00'],
+    2: ['14:00', '16:00'],
+    3: [],
+    4: ['09:00', '11:00', '13:00', '15:00', '17:00'],
+    5: ['15:00', '17:00'],
+    6: ['09:00', '11:00', '13:00'],
   },
 };
 
@@ -194,24 +204,22 @@ function initScrollReveal() {
   elements.forEach((el) => observer.observe(el));
 }
 
-/* ================= ATALHO DOS CARDS DE TERAPIA -> AGENDA ================= */
+/* ================= ATALHO DOS CARDS DE TERAPIA -> FORMULÁRIO ================= */
 function initTherapyShortcuts() {
+  const therapySelect = document.getElementById('bookingTherapy');
   const bookingSection = document.getElementById('agendamento');
-  const serviceHint = document.getElementById('selectedServiceHint');
-  const iframeWrap = document.querySelector('.gcal-iframe-wrap');
 
   document.querySelectorAll('.select-therapy-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const therapy = btn.dataset.therapy;
-      if (serviceHint && therapy) {
-        serviceHint.innerHTML = `Serviço escolhido: <strong>${escapeHtml(therapy)}</strong> — selecione o dia e horário abaixo.`;
+      if (therapySelect && therapy) {
+        therapySelect.value = therapy;
       }
       if (bookingSection) {
         bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      if (iframeWrap) {
-        iframeWrap.classList.add('highlight');
-        setTimeout(() => iframeWrap.classList.remove('highlight'), 1800);
+      if (therapySelect) {
+        setTimeout(() => therapySelect.focus(), 550);
       }
     });
   });
@@ -234,7 +242,8 @@ function initBookingForm() {
   const phoneInput = document.getElementById('bookingPhone');
   const timeInput = document.getElementById('bookingTime');
   const errorBox = document.getElementById('bookingError');
-  const slotButtons = document.querySelectorAll('.time-slot');
+  const timeSlotsContainer = document.getElementById('timeSlots');
+  const slotClosedMsg = document.getElementById('slotClosedMsg');
   const modal = document.getElementById('bookingModal');
   const closeModalBtn = document.getElementById('closeModalBtn');
   const modalSummary = document.getElementById('modalSummary');
@@ -243,27 +252,59 @@ function initBookingForm() {
 
   if (!form) return;
 
-  // Define data mínima como hoje
+  const renderSlotsForSlotsList = (slots, closedText = '') => {
+    if (!timeSlotsContainer) return;
+    if (timeInput) timeInput.value = '';
+    if (!slots.length) {
+      timeSlotsContainer.innerHTML = '';
+      if (slotClosedMsg) {
+        slotClosedMsg.textContent = closedText || 'Sem expediente neste dia. Escolha Segunda, Terça, Quinta, Sexta ou Sábado.';
+        slotClosedMsg.hidden = false;
+      }
+      return;
+    }
+
+    if (slotClosedMsg) slotClosedMsg.hidden = true;
+    timeSlotsContainer.innerHTML = slots
+      .map((t) => `<button type="button" class="time-slot" data-time="${t}">${t}</button>`)
+      .join('');
+
+    timeSlotsContainer.querySelectorAll('.time-slot').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        timeSlotsContainer.querySelectorAll('.time-slot').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        if (timeInput) timeInput.value = btn.dataset.time || '';
+        if (errorBox) errorBox.hidden = true;
+      });
+    });
+  };
+
+  // Define data mínima como hoje e atualiza horários conforme o dia da semana
   if (dateInput) {
     const today = new Date();
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, '0');
     const dd = String(today.getDate()).padStart(2, '0');
     dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+    dateInput.addEventListener('change', () => {
+      if (!dateInput.value) return;
+      const [y, m, d] = dateInput.value.split('-').map(Number);
+      const weekday = new Date(y, m - 1, d).getDay();
+      const slots = SITE_CONFIG.scheduleByWeekday[weekday] || [];
+      const closedNote =
+        weekday === 3
+          ? 'Às quartas-feiras não há expediente. Por favor, escolha outro dia.'
+          : 'Aos domingos não há expediente. Por favor, escolha Segunda, Terça, Quinta, Sexta ou Sábado.';
+      renderSlotsForSlotsList(slots, closedNote);
+    });
   }
+
+  // Inicializa os botões padrão já presentes no HTML
+  renderSlotsForSlotsList(SITE_CONFIG.scheduleByWeekday[1]);
 
   // Máscara simples de telefone brasileiro
   applyPhoneMask(phoneInput);
-
-  // Seleção de horários (chips interativos)
-  slotButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      slotButtons.forEach((b) => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      if (timeInput) timeInput.value = btn.dataset.time || '';
-      if (errorBox) errorBox.hidden = true;
-    });
-  });
 
   // Fechar modal
   const closeModal = () => {
@@ -386,6 +427,7 @@ function buildGoogleCalendarUrl({ name, phone, email, therapy, date, time, durat
     dates: `${fmt(start)}/${fmt(end)}`,
     details: detailsLines.join('\n'),
     location: SITE_CONFIG.googleCalendar.location,
+    add: SITE_CONFIG.email,
   });
 
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
