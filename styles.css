@@ -372,7 +372,7 @@ textarea {
 }
 
 .navbar__logo-img {
-  height: 50px;
+  height: 54px;
   width: auto;
   object-fit: contain;
   transition: transform 0.35s var(--ease-out-expo);
@@ -495,7 +495,7 @@ textarea {
 }
 
 .hero__logo-full {
-  width: min(100%, 402px);
+  width: min(100%, 420px);
   height: auto;
   object-fit: contain;
   animation: lotusBreath 5.5s ease-in-out infinite;
