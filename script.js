@@ -29,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initTherapyShortcuts();
   initGalleryLightbox();
-  initWhatsappModal();
   initBookingForm();
   initGoogleCalendarEmbed();
   initFaqAccordion();
@@ -118,79 +117,6 @@ function initGalleryLightbox() {
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') renderPhoto(currentIndex - 1);
     if (e.key === 'ArrowRight') renderPhoto(currentIndex + 1);
-  });
-}
-
-/* ================= MODAL FORMULÁRIO WHATSAPP ================= */
-function initWhatsappModal() {
-  const modal = document.getElementById('whatsappModal');
-  const closeBtn = document.getElementById('closeWaModalBtn');
-  const form = document.getElementById('whatsappForm');
-  const phoneInput = document.getElementById('waPhone');
-  const errorBox = document.getElementById('waFormError');
-  const openBtns = document.querySelectorAll('.open-wa-modal-btn');
-
-  if (!modal || !form) return;
-
-  applyPhoneMask(phoneInput);
-
-  const openModal = () => {
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    if (errorBox) errorBox.hidden = true;
-    const nameInput = document.getElementById('waName');
-    if (nameInput) setTimeout(() => nameInput.focus(), 180);
-  };
-
-  const closeModal = () => {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-  };
-
-  openBtns.forEach((btn) => btn.addEventListener('click', openModal));
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-  });
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('waName')?.value.trim() || '';
-    const phone = phoneInput?.value.trim() || '';
-    const email = document.getElementById('waEmail')?.value.trim() || '';
-    const service = document.getElementById('waService')?.value.trim() || '';
-    const description = document.getElementById('waDescription')?.value.trim() || '';
-
-    if (!name || !phone || !email || !service || !description) {
-      if (errorBox) {
-        errorBox.textContent = 'Por favor, preencha nome, telefone, e-mail, serviço e uma breve descrição.';
-        errorBox.hidden = false;
-      }
-      return;
-    }
-
-    if (errorBox) errorBox.hidden = true;
-
-    const number = SITE_CONFIG.whatsappNumber.replace(/\D/g, '');
-    const messageLines = [
-      `Olá Natália! Vim pelo seu site e gostaria de atendimento:`,
-      `• Nome: ${name}`,
-      `• Telefone: ${phone}`,
-      `• E-mail: ${email}`,
-      `• Serviço: ${service}`,
-      `• Descrição: ${description}`,
-    ];
-
-    const waUrl = `https://wa.me/${number}?text=${encodeURIComponent(messageLines.join('\n'))}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-    form.reset();
-    closeModal();
   });
 }
 
