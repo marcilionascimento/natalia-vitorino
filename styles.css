@@ -968,9 +968,15 @@ textarea {
   color: var(--brown-950);
 }
 
-/* Card Especial da Modalidade Combo */
-.combo-card {
+/* Cards Especiais das Modalidades Combo */
+.combos-stack {
   margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.combo-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -983,6 +989,11 @@ textarea {
   position: relative;
   overflow: hidden;
   transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+}
+
+.combo-card--premium {
+  background: linear-gradient(135deg, #fcf5eb 0%, #efe0cc 100%);
+  border-color: var(--brown-700);
 }
 
 .combo-card:hover {
