@@ -952,6 +952,22 @@ textarea {
   font-size: 0.78rem;
 }
 
+.service-card__note {
+  margin-top: -10px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  border-left: 3px solid var(--gold-accent);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--brown-800);
+}
+
+.service-card__note strong {
+  color: var(--brown-950);
+}
+
 .service-card .btn {
   padding: 12px 18px;
   font-size: 0.85rem;
