@@ -968,6 +968,93 @@ textarea {
   color: var(--brown-950);
 }
 
+/* Card Especial da Modalidade Combo */
+.combo-card {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #fffdf9 0%, #f5eadc 100%);
+  border: 2px solid var(--gold-accent);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+}
+
+.combo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.combo-card__info {
+  flex: 1;
+}
+
+.combo-card__badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.combo-card__duration {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brown-700);
+  background: rgba(196, 154, 108, 0.18);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.combo-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  color: var(--brown-900);
+  margin-bottom: 8px;
+}
+
+.combo-card p {
+  font-size: 0.92rem;
+  color: var(--brown-600);
+  max-width: 620px;
+}
+
+.combo-card p strong {
+  color: var(--brown-900);
+}
+
+.combo-card__cta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.combo-card__price {
+  text-align: right;
+}
+
+.combo-card__old {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--brown-500);
+  text-decoration: line-through;
+  margin-bottom: 2px;
+}
+
+.combo-card__current {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
 .service-card .btn {
   padding: 12px 18px;
   font-size: 0.85rem;
@@ -2181,6 +2268,31 @@ textarea {
   .testimonials-grid,
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .combo-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px;
+  }
+
+  .combo-card__cta {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .combo-card__price {
+    text-align: left;
+  }
+
+  .combo-card__current {
+    justify-content: flex-start;
+  }
+
+  .combo-card__cta .btn {
+    width: 100%;
   }
 
   .footer__links {
