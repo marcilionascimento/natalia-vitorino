@@ -421,6 +421,43 @@
             </div>
           </div>
 
+          <div class="about__certificates">
+            <span class="about__certificates-label">Formação &amp; Certificados SENAC</span>
+            <div class="about__certificates-grid">
+              <button
+                type="button"
+                class="cert-btn-card"
+                data-cert-title="Reflexologia das Mãos e Pés"
+                data-cert-institution="Senac Largo Treze · Carga Horária: 36h · 2026"
+                data-cert-code="Código da Oferta: 9900356413"
+                data-cert-pdf="assets/certificados/certificado-reflexologia.pdf"
+              >
+                <span class="cert-btn-card__icon" aria-hidden="true">🎓</span>
+                <div class="cert-btn-card__info">
+                  <strong>Reflexologia das Mãos e Pés</strong>
+                  <span>Senac Largo Treze · 36h</span>
+                </div>
+                <span class="cert-btn-card__cta">Ver diploma →</span>
+              </button>
+
+              <button
+                type="button"
+                class="cert-btn-card"
+                data-cert-title="Quick Massage"
+                data-cert-institution="Senac Largo Treze · Carga Horária: 15h · 2026"
+                data-cert-code="Código da Oferta: 9900356305"
+                data-cert-pdf="assets/certificados/certificado-quick-massage.pdf"
+              >
+                <span class="cert-btn-card__icon" aria-hidden="true">🎓</span>
+                <div class="cert-btn-card__info">
+                  <strong>Quick Massage</strong>
+                  <span>Senac Largo Treze · 15h</span>
+                </div>
+                <span class="cert-btn-card__cta">Ver diploma →</span>
+              </button>
+            </div>
+          </div>
+
           <div class="about__actions">
             <a href="#agendamento" class="btn btn--brown btn--lg btn--sheen">Reservar Meu Horário</a>
             <a href="https://instagram.com/natalia_terapeuta_corporal" target="_blank" rel="noopener noreferrer" class="about__ig-link">
@@ -870,6 +907,29 @@
         </a>
         <a href="avaliar.html" class="btn btn--outline-brown btn--full btn--sheen">
           <span>Deixar depoimento no site</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL POP-UP DE CERTIFICADO SENAC ================= -->
+  <div class="modal-backdrop" id="certificateModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal modal--cert">
+      <button type="button" class="modal__close" id="closeCertModalBtn" aria-label="Fechar certificado">×</button>
+      <div class="modal__header">
+        <span class="eyebrow">Certificado Oficial SENAC</span>
+        <h3 id="certModalTitle">Certificado</h3>
+        <p id="certModalMeta">Senac Largo Treze</p>
+      </div>
+      <div class="cert-viewer-wrap">
+        <iframe src="" title="Visualização do Certificado SENAC" id="certModalIframe"></iframe>
+      </div>
+      <div class="cert-modal__actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--brown btn--sheen" id="certModalOpenBtn">
+          <span>Abrir PDF em Tela Cheia ↗</span>
+        </a>
+        <a href="#" download class="btn btn--outline-brown btn--sheen" id="certModalDownloadBtn">
+          <span>Baixar Certificado</span>
         </a>
       </div>
     </div>

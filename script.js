@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initTherapyShortcuts();
   initGalleryLightbox();
+  initCertificateModal();
   initReviewsSection();
   initReviewSubmissionPage();
   initBookingForm();
@@ -61,6 +62,51 @@ document.addEventListener('DOMContentLoaded', () => {
 function initYear() {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+
+/* ================= POP-UP DE CERTIFICADOS SENAC ================= */
+function initCertificateModal() {
+  const buttons = document.querySelectorAll('.cert-btn-card');
+  const modal = document.getElementById('certificateModal');
+  const closeBtn = document.getElementById('closeCertModalBtn');
+  const titleEl = document.getElementById('certModalTitle');
+  const metaEl = document.getElementById('certModalMeta');
+  const iframeEl = document.getElementById('certModalIframe');
+  const openBtn = document.getElementById('certModalOpenBtn');
+  const downloadBtn = document.getElementById('certModalDownloadBtn');
+
+  if (!buttons.length || !modal) return;
+
+  const openModal = (btn) => {
+    const title = btn.dataset.certTitle || 'Certificado SENAC';
+    const institution = btn.dataset.certInstitution || '';
+    const code = btn.dataset.certCode || '';
+    const pdfPath = btn.dataset.certPdf || '';
+
+    if (titleEl) titleEl.textContent = title;
+    if (metaEl) metaEl.textContent = [institution, code].filter(Boolean).join(' · ');
+    if (iframeEl) iframeEl.src = pdfPath ? `${pdfPath}#view=FitH` : '';
+    if (openBtn) openBtn.href = pdfPath || '#';
+    if (downloadBtn) downloadBtn.href = pdfPath || '#';
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (iframeEl) iframeEl.src = '';
+  };
+
+  buttons.forEach((btn) => btn.addEventListener('click', () => openModal(btn)));
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
 }
 
 /* ================= AVALIAÇÕES EM TEMPO REAL & ARQUIVO COMPLETO ================= */
