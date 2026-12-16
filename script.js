@@ -116,21 +116,39 @@ function renderStars(rating) {
 }
 
 async function loadAllReviews() {
-  let remoteReviews = [];
+  let googleReviews = [];
+  let sheetReviews = [];
+
+  // 1. Tenta carregar avaliações reais do Google via Vercel Serverless Function (/api/reviews)
+  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+    try {
+      const gResp = await fetch('/api/reviews', { method: 'GET' });
+      if (gResp.ok) {
+        const gData = await gResp.json();
+        if (gData && gData.ok && Array.isArray(gData.reviews)) {
+          googleReviews = gData.reviews;
+        }
+      }
+    } catch {
+      // Silencioso quando aberto localmente sem servidor Vercel
+    }
+  }
+
+  // 2. Tenta carregar avaliações arquivadas na Planilha do Google (se configurada)
   if (SITE_CONFIG.reviewsApiUrl) {
     try {
       const resp = await fetch(SITE_CONFIG.reviewsApiUrl, { method: 'GET' });
       const data = await resp.json();
       if (data && data.ok && Array.isArray(data.reviews)) {
-        remoteReviews = data.reviews;
+        sheetReviews = data.reviews;
       }
     } catch (err) {
-      console.warn('Não foi possível carregar avaliações remotas:', err);
+      console.warn('Não foi possível carregar avaliações da planilha:', err);
     }
   }
 
   const localReviews = getLocalReviews();
-  const combined = [...remoteReviews, ...localReviews];
+  const combined = [...googleReviews, ...sheetReviews, ...localReviews];
 
   return combined.length ? [...combined, ...DEFAULT_REVIEWS] : [...DEFAULT_REVIEWS];
 }
