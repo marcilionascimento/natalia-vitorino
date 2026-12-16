@@ -12,6 +12,8 @@ const SITE_CONFIG = {
   professionalName: 'Natália Vitorino — Terapeuta Corporal',
   email: 'nataliaterapeutacorporal@gmail.com',
   instagramHandle: '@natalia_terapeuta_corporal',
+  // Link oficial de avaliação no Google
+  googleReviewUrl: 'https://g.page/r/CfjzeBTzNxiZEBI/review',
   // URL do Google Apps Script (Planilha de Avaliações em tempo real)
   // Veja o passo a passo em google-apps-script/avaliacoes.gs e cole aqui a URL terminada em /exec
   reviewsApiUrl: '',

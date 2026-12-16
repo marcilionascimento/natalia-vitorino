@@ -2004,6 +2004,12 @@ textarea {
   margin-bottom: 24px;
 }
 
+.review-success__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .review-card__back {
   display: inline-block;
   margin-top: 20px;
