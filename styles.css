@@ -2441,6 +2441,26 @@ textarea {
   margin-top: 4px;
 }
 
+.footer__credit {
+  color: #b79f89;
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
+
+.footer__credit a {
+  color: var(--gold-accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196, 154, 108, 0.45);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer__credit a:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
 /* ================= BOTÃO FLUTUANTE WHATSAPP ================= */
 .floating-wa {
   position: fixed;
