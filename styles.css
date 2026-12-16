@@ -28,6 +28,7 @@
   --brown-100: #efe4d6;
 
   --gold-accent: #c49a6c;
+  --star-yellow: #fbbc04;
   --wa-green: #1b8147;
   --wa-green-dark: #146637;
   --wa-green-light: #229955;
@@ -1765,7 +1766,7 @@ textarea {
 }
 
 .testimonial-card__stars {
-  color: var(--gold-accent);
+  color: var(--star-yellow);
   font-size: 1rem;
   letter-spacing: 3px;
   margin-bottom: 14px;
@@ -1824,7 +1825,7 @@ textarea {
 }
 
 .reviews-summary-pill__stars {
-  color: var(--gold-accent);
+  color: var(--star-yellow);
   letter-spacing: 2px;
 }
 
@@ -1870,7 +1871,7 @@ textarea {
 }
 
 .archive-review-item__stars {
-  color: var(--gold-accent);
+  color: var(--star-yellow);
   letter-spacing: 2px;
   font-size: 0.92rem;
 }
@@ -1974,7 +1975,7 @@ textarea {
 
 .star-btn.active,
 .star-btn:hover {
-  color: var(--gold-accent);
+  color: var(--star-yellow);
   transform: scale(1.14);
 }
 
