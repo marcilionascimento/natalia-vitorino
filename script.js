@@ -15,8 +15,7 @@ const SITE_CONFIG = {
   // Link oficial de avaliação no Google
   googleReviewUrl: 'https://g.page/r/CfjzeBTzNxiZEBI/review',
   // URL do Google Apps Script (Planilha de Avaliações em tempo real)
-  // Veja o passo a passo em google-apps-script/avaliacoes.gs e cole aqui a URL terminada em /exec
-  reviewsApiUrl: '',
+  reviewsApiUrl: 'https://script.google.com/macros/s/AKfycby9ZRWtXQV4rqmWpZS8PbLUqpixNpTwkFFk_ZYvTHHRgMZlxQCEpYQRXxNtd6n3Zkho/exec',
   googleCalendar: {
     // Link oficial de agendamento da Natália Vitorino (abre externamente sem alterar o layout do site)
     appointmentShareUrl: 'https://calendar.app.google/g6pYYkHx74iWLST36',
