@@ -653,9 +653,15 @@
         <div class="section-header section-header--center" data-reveal="fade-up">
           <span class="eyebrow">Depoimentos</span>
           <h2 class="section-title">Quem já viveu esse cuidado recomenda</h2>
+          <div class="reviews-summary-pill" id="reviewsSummaryPill">
+            <span class="reviews-summary-pill__stars" aria-hidden="true">★★★★★</span>
+            <strong id="reviewsAvgScore">5,0</strong>
+            <span>·</span>
+            <span id="reviewsTotalCount">3 avaliações</span>
+          </div>
         </div>
 
-        <div class="testimonials-grid">
+        <div class="testimonials-grid" id="testimonialsGrid">
           <article class="testimonial-card" data-reveal="fade-up" data-delay="0">
             <div class="testimonial-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
             <p class="testimonial-card__text">
@@ -697,6 +703,15 @@
               </div>
             </div>
           </article>
+        </div>
+
+        <div class="testimonials__actions" data-reveal="fade-up">
+          <button type="button" class="btn btn--outline-brown btn--lg btn--sheen" id="openAllReviewsBtn">
+            <span>Ver todas as avaliações (<span id="allReviewsBtnCount">3</span>)</span>
+          </button>
+          <a href="avaliar.html" class="btn btn--brown btn--lg btn--sheen">
+            <span>Deixar minha avaliação ★</span>
+          </a>
         </div>
       </div>
     </section>
@@ -831,6 +846,24 @@
         </a>
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full btn--sheen" id="confirmWaBtn">
           <span>Confirmar pelo WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TODAS AS AVALIAÇÕES ================= -->
+  <div class="modal-backdrop" id="allReviewsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="allReviewsModalTitle">
+    <div class="modal modal--reviews">
+      <button type="button" class="modal__close" id="closeAllReviewsBtn" aria-label="Fechar avaliações">×</button>
+      <div class="modal__header">
+        <span class="eyebrow">Arquivo de Avaliações</span>
+        <h3 id="allReviewsModalTitle">Todas as avaliações de clientes</h3>
+        <p id="allReviewsModalSubtitle">Confira todos os depoimentos arquivados de quem já passou pelo atendimento da Natália.</p>
+      </div>
+      <div class="all-reviews-list" id="allReviewsList"></div>
+      <div class="modal__actions">
+        <a href="avaliar.html" class="btn btn--brown btn--full btn--sheen">
+          <span>Quero deixar minha avaliação ★</span>
         </a>
       </div>
     </div>

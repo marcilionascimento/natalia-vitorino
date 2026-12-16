@@ -1809,6 +1809,214 @@ textarea {
   color: var(--brown-500);
 }
 
+.reviews-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-white);
+  border: 1px solid var(--brown-200);
+  box-shadow: var(--shadow-soft);
+  font-size: 0.88rem;
+  color: var(--brown-700);
+}
+
+.reviews-summary-pill__stars {
+  color: var(--gold-accent);
+  letter-spacing: 2px;
+}
+
+.reviews-summary-pill strong {
+  color: var(--brown-900);
+}
+
+.testimonials__actions {
+  margin-top: 34px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.modal--reviews {
+  max-width: 680px;
+}
+
+.all-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 20px;
+}
+
+.archive-review-item {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-cream);
+  border: 1px solid var(--brown-200);
+}
+
+.archive-review-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.archive-review-item__stars {
+  color: var(--gold-accent);
+  letter-spacing: 2px;
+  font-size: 0.92rem;
+}
+
+.archive-review-item__date {
+  font-size: 0.74rem;
+  color: var(--brown-500);
+}
+
+.archive-review-item__text {
+  font-size: 0.9rem;
+  color: var(--brown-700);
+  margin-bottom: 10px;
+}
+
+.archive-review-item__meta {
+  font-size: 0.8rem;
+  color: var(--brown-600);
+}
+
+.archive-review-item__meta strong {
+  color: var(--brown-900);
+}
+
+/* ================= PÁGINA EXCLUSIVA DE AVALIAÇÃO (avaliar.html) ================= */
+.review-page-body {
+  min-height: 100dvh;
+  background: linear-gradient(135deg, var(--bg-hero-start) 0%, var(--bg-hero-mid) 50%, var(--bg-hero-end) 100%);
+}
+
+.review-page {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 18px;
+}
+
+.review-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-white);
+  border-radius: var(--radius-xl);
+  padding: 38px 34px 30px;
+  border: 1px solid var(--brown-200);
+  box-shadow: 0 32px 72px -20px rgba(44, 24, 11, 0.22);
+  text-align: center;
+}
+
+.review-card__logo-link {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.review-card__logo {
+  width: 220px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.review-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.45rem);
+  font-weight: 600;
+  color: var(--brown-900);
+  line-height: 1.14;
+  margin-bottom: 10px;
+}
+
+.review-card__lead {
+  font-size: 0.92rem;
+  color: var(--brown-600);
+  margin-bottom: 24px;
+}
+
+.review-form {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.star-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0 4px;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 2.35rem;
+  line-height: 1;
+  color: var(--brown-200);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out-expo), color 0.2s ease;
+}
+
+.star-btn.active,
+.star-btn:hover {
+  color: var(--gold-accent);
+  transform: scale(1.14);
+}
+
+.star-picker__label {
+  display: block;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brown-700);
+}
+
+.review-success {
+  padding: 18px 8px 12px;
+}
+
+.review-success h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--brown-900);
+  margin-bottom: 10px;
+}
+
+.review-success p {
+  font-size: 0.94rem;
+  color: var(--brown-600);
+  margin-bottom: 24px;
+}
+
+.review-card__back {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--brown-600);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.review-card__back:hover {
+  color: var(--brown-950);
+}
+
 /* ================= SEÇÃO 8: FAQ ================= */
 .faq-list {
   display: flex;

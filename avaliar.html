@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avalie seu Atendimento | Natália Vitorino — Terapeuta Corporal</title>
+  <meta name="description" content="Conte como foi a sua experiência com Natália Vitorino — Terapeuta Corporal. Sua avaliação é muito importante para nós!">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/logo-lotus-original.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="review-page-body">
+  <main class="review-page">
+    <div class="review-card" id="reviewCard">
+      <a href="index.html" class="review-card__logo-link" aria-label="Voltar ao site da Natália Vitorino">
+        <img src="assets/logo-completa-original.png" alt="Natália Vitorino — Terapeuta Corporal" class="review-card__logo" width="760" height="344">
+      </a>
+
+      <div id="reviewFormWrap">
+        <span class="eyebrow">Sua Opinião Importa</span>
+        <h1 class="review-card__title">Como foi o seu atendimento?</h1>
+        <p class="review-card__lead">
+          Leva menos de 1 minuto! Seu depoimento ajuda outras pessoas a conhecerem o nosso cuidado e fica publicado no site.
+        </p>
+
+        <form class="review-form" id="reviewForm" novalidate>
+          <div class="form-group">
+            <label>Sua nota *</label>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Escolha de 1 a 5 estrelas">
+              <button type="button" class="star-btn active" data-rating="1" aria-label="1 estrela">★</button>
+              <button type="button" class="star-btn active" data-rating="2" aria-label="2 estrelas">★</button>
+              <button type="button" class="star-btn active" data-rating="3" aria-label="3 estrelas">★</button>
+              <button type="button" class="star-btn active" data-rating="4" aria-label="4 estrelas">★</button>
+              <button type="button" class="star-btn active" data-rating="5" aria-label="5 estrelas">★</button>
+            </div>
+            <span class="star-picker__label" id="starLabel">Excelente! (5 estrelas)</span>
+            <input type="hidden" id="reviewRating" name="rating" value="5">
+          </div>
+
+          <div class="form-group">
+            <label for="reviewName">Seu nome *</label>
+            <input type="text" id="reviewName" name="name" placeholder="Ex: Maria Silva" required autocomplete="name" maxlength="80">
+          </div>
+
+          <div class="form-group">
+            <label for="reviewService">Qual atendimento você realizou? *</label>
+            <select id="reviewService" name="service" required>
+              <option value="">Selecione o serviço...</option>
+              <option value="Quick Massagem (20 min)">Quick Massagem (20 min)</option>
+              <option value="Quick Massagem (30 min)">Quick Massagem (30 min)</option>
+              <option value="Reflexologia Podal">Reflexologia Podal</option>
+              <option value="Escalda-Pés">Escalda-Pés</option>
+              <option value="Combo Reflexologia Podal + Escalda-Pés">Combo Reflexologia Podal + Escalda-Pés</option>
+              <option value="Combo Completo">Combo Completo</option>
+              <option value="Atendimento Personalizado">Atendimento Personalizado</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewComment">Conte como foi a sua experiência *</label>
+            <textarea id="reviewComment" name="comment" rows="4" placeholder="Escreva aqui o que achou da sessão, do alívio sentido e do atendimento..." required maxlength="600"></textarea>
+          </div>
+
+          <p class="form-error" id="reviewError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn--whatsapp btn--lg btn--full btn--sheen" id="reviewSubmitBtn">
+            <span>Enviar Minha Avaliação ★</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="review-success" id="reviewSuccess" hidden>
+        <div class="modal__check-badge" aria-hidden="true">✓</div>
+        <h2>Muito obrigada pela sua avaliação!</h2>
+        <p>Seu depoimento foi registrado com carinho e já faz parte da história de cuidado da <strong>Natália Vitorino</strong>.</p>
+        <div class="review-success__actions">
+          <a href="index.html#depoimentos" class="btn btn--brown btn--lg btn--sheen">Ver Avaliações no Site</a>
+        </div>
+      </div>
+
+      <a href="index.html" class="review-card__back">← Voltar para a página inicial</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

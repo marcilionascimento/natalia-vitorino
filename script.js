@@ -12,6 +12,9 @@ const SITE_CONFIG = {
   professionalName: 'Natália Vitorino — Terapeuta Corporal',
   email: 'nataliaterapeutacorporal@gmail.com',
   instagramHandle: '@natalia_terapeuta_corporal',
+  // URL do Google Apps Script (Planilha de Avaliações em tempo real)
+  // Veja o passo a passo em google-apps-script/avaliacoes.gs e cole aqui a URL terminada em /exec
+  reviewsApiUrl: '',
   googleCalendar: {
     // Link oficial de agendamento da Natália Vitorino (abre externamente sem alterar o layout do site)
     appointmentShareUrl: 'https://calendar.app.google/g6pYYkHx74iWLST36',
@@ -46,6 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initTherapyShortcuts();
   initGalleryLightbox();
+  initReviewsSection();
+  initReviewSubmissionPage();
   initBookingForm();
   initGoogleCalendarEmbed();
   initFaqAccordion();
@@ -55,6 +60,253 @@ document.addEventListener('DOMContentLoaded', () => {
 function initYear() {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+
+/* ================= AVALIAÇÕES EM TEMPO REAL & ARQUIVO COMPLETO ================= */
+const LOCAL_REVIEWS_KEY = 'nv_reviews_archive_v1';
+
+const DEFAULT_REVIEWS = [
+  {
+    name: 'Ana Paula M.',
+    service: 'Quick Massagem (30 min)',
+    rating: 5,
+    comment: 'Cheguei travada de tensão nos ombros e saí me sentindo outra pessoa. A Natália tem mãos abençoadas, uma calma incrível e um cuidado único em cada detalhe.',
+    date: 'Cliente verificada',
+  },
+  {
+    name: 'Camila R.',
+    service: 'Reflexologia Podal & Escalda-Pés',
+    rating: 5,
+    comment: 'A reflexologia podal e o escalda-pés viraram o meu momento sagrado do mês. Meu sono melhorou demais e a ansiedade da semana simplesmente derrete durante a sessão.',
+    date: 'Cliente verificada',
+  },
+  {
+    name: 'Rafael S.',
+    service: 'Quick Massagem (20 min)',
+    rating: 5,
+    comment: 'Profissional extremamente atenciosa e técnica. Ela realmente escuta onde está a dor antes de começar e adapta toda a sessão. Recomendo de olhos fechados!',
+    date: 'Cliente verificado',
+  },
+];
+
+function getLocalReviews() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalReview(review) {
+  try {
+    const list = getLocalReviews();
+    list.unshift(review);
+    localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function renderStars(rating) {
+  const n = Math.min(5, Math.max(1, Number(rating) || 5));
+  return '★'.repeat(n) + '☆'.repeat(5 - n);
+}
+
+async function loadAllReviews() {
+  let remoteReviews = [];
+  if (SITE_CONFIG.reviewsApiUrl) {
+    try {
+      const resp = await fetch(SITE_CONFIG.reviewsApiUrl, { method: 'GET' });
+      const data = await resp.json();
+      if (data && data.ok && Array.isArray(data.reviews)) {
+        remoteReviews = data.reviews;
+      }
+    } catch (err) {
+      console.warn('Não foi possível carregar avaliações remotas:', err);
+    }
+  }
+
+  const localReviews = getLocalReviews();
+  const combined = [...remoteReviews, ...localReviews];
+
+  return combined.length ? [...combined, ...DEFAULT_REVIEWS] : [...DEFAULT_REVIEWS];
+}
+
+function initReviewsSection() {
+  const grid = document.getElementById('testimonialsGrid');
+  const avgEl = document.getElementById('reviewsAvgScore');
+  const countEl = document.getElementById('reviewsTotalCount');
+  const btnCountEl = document.getElementById('allReviewsBtnCount');
+  const openBtn = document.getElementById('openAllReviewsBtn');
+  const modal = document.getElementById('allReviewsModal');
+  const closeBtn = document.getElementById('closeAllReviewsBtn');
+  const archiveList = document.getElementById('allReviewsList');
+
+  if (!grid) return;
+
+  let cachedReviews = [...DEFAULT_REVIEWS];
+
+  const renderReviews = (reviews) => {
+    cachedReviews = reviews;
+    const total = reviews.length;
+    const avg = total
+      ? (reviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0) / total).toFixed(1).replace('.', ',')
+      : '5,0';
+
+    if (avgEl) avgEl.textContent = avg;
+    if (countEl) countEl.textContent = `${total} ${total === 1 ? 'avaliação' : 'avaliações'}`;
+    if (btnCountEl) btnCountEl.textContent = String(total);
+
+    const topThree = reviews.slice(0, 3);
+    grid.innerHTML = topThree
+      .map((r) => {
+        const initial = escapeHtml((r.name || 'C').trim().charAt(0).toUpperCase());
+        return `
+          <article class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label="${Number(r.rating) || 5} de 5 estrelas">${renderStars(r.rating)}</div>
+            <p class="testimonial-card__text">“${escapeHtml(r.comment)}”</p>
+            <div class="testimonial-card__author">
+              <span class="testimonial-card__avatar" aria-hidden="true">${initial}</span>
+              <div>
+                <strong>${escapeHtml(r.name)}</strong>
+                <span>${escapeHtml(r.service || 'Terapia Corporal')}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  };
+
+  const renderArchiveModal = () => {
+    if (!archiveList) return;
+    archiveList.innerHTML = cachedReviews
+      .map(
+        (r) => `
+          <article class="archive-review-item">
+            <div class="archive-review-item__top">
+              <span class="archive-review-item__stars" aria-label="${Number(r.rating) || 5} de 5 estrelas">${renderStars(r.rating)}</span>
+              <span class="archive-review-item__date">${escapeHtml(r.date || '')}</span>
+            </div>
+            <p class="archive-review-item__text">“${escapeHtml(r.comment)}”</p>
+            <div class="archive-review-item__meta">
+              <strong>${escapeHtml(r.name)}</strong> · ${escapeHtml(r.service || 'Terapia Corporal')}
+            </div>
+          </article>
+        `
+      )
+      .join('');
+  };
+
+  const openModal = () => {
+    if (!modal) return;
+    renderArchiveModal();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
+  });
+
+  loadAllReviews().then(renderReviews);
+}
+
+function initReviewSubmissionPage() {
+  const form = document.getElementById('reviewForm');
+  const starPicker = document.getElementById('starPicker');
+  const ratingInput = document.getElementById('reviewRating');
+  const starLabel = document.getElementById('starLabel');
+  const errorBox = document.getElementById('reviewError');
+  const submitBtn = document.getElementById('reviewSubmitBtn');
+  const formWrap = document.getElementById('reviewFormWrap');
+  const successBox = document.getElementById('reviewSuccess');
+
+  if (!form) return;
+
+  const labels = {
+    1: 'Precisa melhorar (1 estrela)',
+    2: 'Regular (2 estrelas)',
+    3: 'Bom (3 estrelas)',
+    4: 'Muito bom! (4 estrelas)',
+    5: 'Excelente! (5 estrelas)',
+  };
+
+  const setStars = (val) => {
+    const n = Number(val) || 5;
+    if (ratingInput) ratingInput.value = String(n);
+    if (starLabel) starLabel.textContent = labels[n] || labels[5];
+    if (starPicker) {
+      starPicker.querySelectorAll('.star-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.rating) <= n);
+      });
+    }
+  };
+
+  if (starPicker) {
+    starPicker.querySelectorAll('.star-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setStars(btn.dataset.rating));
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('reviewName')?.value.trim() || '';
+    const service = document.getElementById('reviewService')?.value.trim() || '';
+    const rating = Number(ratingInput?.value || 5);
+    const comment = document.getElementById('reviewComment')?.value.trim() || '';
+
+    if (!name || !service || !comment) {
+      if (errorBox) {
+        errorBox.textContent = 'Por favor, preencha seu nome, o atendimento realizado e o seu comentário.';
+        errorBox.hidden = false;
+      }
+      return;
+    }
+
+    if (errorBox) errorBox.hidden = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.querySelector('span').textContent = 'Enviando avaliação...';
+    }
+
+    const now = new Date();
+    const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+    const payload = { name, service, rating, comment, date: dateStr };
+
+    if (SITE_CONFIG.reviewsApiUrl) {
+      try {
+        await fetch(SITE_CONFIG.reviewsApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        console.warn('Falha ao enviar para planilha, salvando localmente:', err);
+        saveLocalReview(payload);
+      }
+    } else {
+      saveLocalReview(payload);
+    }
+
+    if (formWrap) formWrap.hidden = true;
+    if (successBox) successBox.hidden = false;
+  });
 }
 
 /* ================= MÁSCARA DE TELEFONE ================= */
