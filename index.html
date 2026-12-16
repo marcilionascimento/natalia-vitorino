@@ -912,7 +912,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL POP-UP DE CERTIFICADO SENAC ================= -->
+  <!-- ================= MODAL POP-UP DE CERTIFICADO SENAC (APENAS VISUALIZAÇÃO) ================= -->
   <div class="modal-backdrop" id="certificateModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
     <div class="modal modal--cert">
       <button type="button" class="modal__close" id="closeCertModalBtn" aria-label="Fechar certificado">×</button>
@@ -921,17 +921,11 @@
         <h3 id="certModalTitle">Certificado</h3>
         <p id="certModalMeta">SENAC</p>
       </div>
-      <div class="cert-viewer-wrap">
-        <iframe src="" title="Visualização do Certificado SENAC" id="certModalIframe"></iframe>
+      <div class="cert-viewer-wrap" id="certViewerWrap" oncontextmenu="return false;">
+        <p class="cert-viewer-loading" id="certViewerStatus">Carregando certificado...</p>
+        <div class="cert-canvas-list" id="certCanvasList"></div>
       </div>
-      <div class="cert-modal__actions">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--brown btn--sheen" id="certModalOpenBtn">
-          <span>Abrir PDF em Tela Cheia ↗</span>
-        </a>
-        <a href="#" download class="btn btn--outline-brown btn--sheen" id="certModalDownloadBtn">
-          <span>Baixar Certificado</span>
-        </a>
-      </div>
+      <p class="cert-modal__notice">Documento exibido apenas para visualização e validação da formação profissional.</p>
     </div>
   </div>
 
@@ -946,6 +940,7 @@
     <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Próxima foto">›</button>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="script.js"></script>
 </body>
 </html>

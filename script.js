@@ -64,18 +64,64 @@ function initYear() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
 
-/* ================= POP-UP DE CERTIFICADOS SENAC ================= */
+/* ================= POP-UP DE CERTIFICADOS SENAC (APENAS VISUALIZAÇÃO) ================= */
 function initCertificateModal() {
   const buttons = document.querySelectorAll('.cert-btn-card');
   const modal = document.getElementById('certificateModal');
   const closeBtn = document.getElementById('closeCertModalBtn');
   const titleEl = document.getElementById('certModalTitle');
   const metaEl = document.getElementById('certModalMeta');
-  const iframeEl = document.getElementById('certModalIframe');
-  const openBtn = document.getElementById('certModalOpenBtn');
-  const downloadBtn = document.getElementById('certModalDownloadBtn');
+  const statusEl = document.getElementById('certViewerStatus');
+  const canvasList = document.getElementById('certCanvasList');
 
   if (!buttons.length || !modal) return;
+
+  let renderToken = 0;
+
+  const renderPdfAsCanvas = async (pdfPath, token) => {
+    if (!canvasList) return;
+    canvasList.innerHTML = '';
+    if (statusEl) {
+      statusEl.textContent = 'Carregando certificado...';
+      statusEl.hidden = false;
+    }
+
+    try {
+      if (typeof window.pdfjsLib === 'undefined') {
+        throw new Error('PDF.js indisponível');
+      }
+
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      const pdf = await window.pdfjsLib.getDocument(pdfPath).promise;
+      if (token !== renderToken) return;
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        if (token !== renderToken) return;
+
+        const viewport = page.getViewport({ scale: 1.8 });
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        if (token !== renderToken) return;
+
+        canvasList.appendChild(canvas);
+      }
+
+      if (statusEl) statusEl.hidden = true;
+    } catch (err) {
+      console.warn('Erro ao renderizar certificado:', err);
+      if (statusEl) {
+        statusEl.textContent = 'Não foi possível carregar a visualização do certificado neste momento.';
+        statusEl.hidden = false;
+      }
+    }
+  };
 
   const openModal = (btn) => {
     const title = btn.dataset.certTitle || 'Certificado SENAC';
@@ -85,18 +131,21 @@ function initCertificateModal() {
 
     if (titleEl) titleEl.textContent = title;
     if (metaEl) metaEl.textContent = [institution, code].filter(Boolean).join(' · ');
-    if (iframeEl) iframeEl.src = pdfPath ? `${pdfPath}#view=FitH` : '';
-    if (openBtn) openBtn.href = pdfPath || '#';
-    if (downloadBtn) downloadBtn.href = pdfPath || '#';
 
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+
+    renderToken += 1;
+    if (pdfPath) {
+      renderPdfAsCanvas(pdfPath, renderToken);
+    }
   };
 
   const closeModal = () => {
+    renderToken += 1;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    if (iframeEl) iframeEl.src = '';
+    if (canvasList) canvasList.innerHTML = '';
   };
 
   buttons.forEach((btn) => btn.addEventListener('click', () => openModal(btn)));
