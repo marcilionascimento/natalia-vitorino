@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartão QR Code de Avaliação — Natália Vitorino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-beige: #f4ecdf;
+      --bg-cream: #fbf7f1;
+      --brown-900: #331c0e;
+      --brown-700: #5c3a25;
+      --brown-600: #755039;
+      --gold: #c49a6c;
+      --star: #fbbc04;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #e9dfd0;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--brown-900);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      gap: 20px;
+    }
+
+    .print-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .print-btn {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #5c3a25, #331c0e);
+      color: #fffaf4;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(51, 28, 14, 0.25);
+      text-decoration: none;
+    }
+
+    .print-btn--secondary {
+      background: #ffffff;
+      color: var(--brown-900);
+      border: 1.5px solid var(--gold);
+    }
+
+    .card {
+      width: 148mm;
+      min-height: 210mm;
+      background: linear-gradient(155deg, #f6efe4 0%, #f0e3d2 100%);
+      border-radius: 22px;
+      padding: 14mm 12mm;
+      box-shadow: 0 28px 64px rgba(51, 28, 14, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      border: 1.5px solid #dfd0bc;
+    }
+
+    .card__inner-border {
+      position: absolute;
+      inset: 6mm;
+      border-radius: 14px;
+      border: 1px solid rgba(196, 154, 108, 0.55);
+      pointer-events: none;
+    }
+
+    .card__logo {
+      width: 72mm;
+      height: auto;
+      margin-top: 2mm;
+    }
+
+    .card__stars {
+      color: var(--star);
+      font-size: 26pt;
+      letter-spacing: 6px;
+      line-height: 1;
+      margin: 4mm 0 2mm;
+      text-shadow: 0 2px 6px rgba(251, 188, 4, 0.28);
+    }
+
+    .card__title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 21pt;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--brown-900);
+      max-width: 112mm;
+    }
+
+    .card__subtitle {
+      font-size: 10pt;
+      color: var(--brown-700);
+      margin-top: 3mm;
+      max-width: 108mm;
+      line-height: 1.5;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 6mm;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 16px 34px -10px rgba(51, 28, 14, 0.16);
+      margin: 5mm 0;
+    }
+
+    .qr-box img {
+      display: block;
+      width: 66mm;
+      height: 66mm;
+    }
+
+    .card__cta-pill {
+      display: inline-block;
+      padding: 2.8mm 7mm;
+      border-radius: 999px;
+      background: var(--brown-900);
+      color: #fffaf4;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card__footer {
+      margin-top: 4mm;
+      font-size: 8.5pt;
+      color: var(--brown-600);
+      line-height: 1.6;
+    }
+
+    .card__footer strong {
+      color: var(--brown-900);
+      display: block;
+      font-size: 9pt;
+    }
+
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .card {
+        width: 148mm;
+        height: 210mm;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button type="button" class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar em PDF (A5)</button>
+    <a href="assets/qrcode-avaliacao.png" download="qrcode-avaliacao-natalia-vitorino.png" class="print-btn print-btn--secondary">⬇️ Baixar só o QR Code (PNG)</a>
+  </div>
+
+  <section class="card" aria-label="Cartão de avaliação com QR Code">
+    <div class="card__inner-border" aria-hidden="true"></div>
+
+    <img src="assets/logo-completa-original.png" alt="Natália Vitorino — Terapeuta Corporal" class="card__logo">
+
+    <div>
+      <div class="card__stars" aria-hidden="true">★★★★★</div>
+      <h1 class="card__title">Gostou do seu atendimento?</h1>
+      <p class="card__subtitle">
+        Aponte a câmera do seu celular para o QR Code abaixo e deixe sua avaliação. Leva menos de 1 minuto!
+      </p>
+    </div>
+
+    <div class="qr-box">
+      <img src="assets/qrcode-avaliacao.png" alt="QR Code para avaliar Natália Vitorino">
+    </div>
+
+    <span class="card__cta-pill">Escaneie com a câmera do celular</span>
+
+    <div class="card__footer">
+      <strong>nataliaterapeutacorporal.com.br/avaliar.html</strong>
+      <span>@natalia_terapeuta_corporal · (11) 97706-6162</span>
+    </div>
+  </section>
+</body>
+</html>
