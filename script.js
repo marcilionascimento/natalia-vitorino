@@ -73,14 +73,28 @@ function initCertificateModal() {
   const metaEl = document.getElementById('certModalMeta');
   const statusEl = document.getElementById('certViewerStatus');
   const canvasList = document.getElementById('certCanvasList');
+  const zoomOutBtn = document.getElementById('certZoomOut');
+  const zoomInBtn = document.getElementById('certZoomIn');
+  const zoomLevelEl = document.getElementById('certZoomLevel');
 
   if (!buttons.length || !modal) return;
 
   let renderToken = 0;
+  let zoomPercent = 100;
+
+  const applyZoom = (nextZoom) => {
+    zoomPercent = Math.min(200, Math.max(80, nextZoom));
+    if (canvasList) canvasList.style.width = `${zoomPercent}%`;
+    if (zoomLevelEl) zoomLevelEl.textContent = `${zoomPercent}%`;
+  };
+
+  if (zoomInBtn) zoomInBtn.addEventListener('click', () => applyZoom(zoomPercent + 20));
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => applyZoom(zoomPercent - 20));
 
   const renderPdfAsCanvas = async (pdfPath, token) => {
     if (!canvasList) return;
     canvasList.innerHTML = '';
+    applyZoom(100);
     if (statusEl) {
       statusEl.textContent = 'Carregando certificado...';
       statusEl.hidden = false;
@@ -101,7 +115,7 @@ function initCertificateModal() {
         const page = await pdf.getPage(pageNum);
         if (token !== renderToken) return;
 
-        const viewport = page.getViewport({ scale: 1.8 });
+        const viewport = page.getViewport({ scale: 2.4 });
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
         canvas.width = viewport.width;
